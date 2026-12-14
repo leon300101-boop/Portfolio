@@ -1,0 +1,5 @@
+
+.btn,.cta a,header .logo,.bb,nav.top a,.chips button,.card,.connect a,.map a,.totop,.reelstop{-webkit-tap-highlight-color:transparent;transition:scale .14s cubic-bezier(.23,1,.32,1),transform .2s cubic-bezier(.23,1,.32,1),border-color .2s,background-color .2s,color .2s}
+.btn.press,.cta a.press,.bb.press,nav.top a.press,.chips button.press,.totop.press,.reelstop.press{scale:.94}
+.card.press,.connect a.press,.map a.press{scale:.97}
+@media(prefers-reduced-motion:reduce){.press{scale:1!important;opacity:.75}}

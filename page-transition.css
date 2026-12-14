@@ -1,0 +1,14 @@
+
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+::view-transition{background:#0b0b0b}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;height:100%}
+::view-transition-new(root){animation:vtOpen .65s cubic-bezier(.77,0,.175,1) both}
+::view-transition-old(root){animation:vtPush .65s cubic-bezier(.77,0,.175,1) both}
+html.vt-back::view-transition-old(root){z-index:2;animation:vtClose .6s cubic-bezier(.77,0,.175,1) both}
+html.vt-back::view-transition-new(root){animation:vtRise .6s cubic-bezier(.23,1,.32,1) both}
+::view-transition-group(mark){animation-duration:.65s;animation-timing-function:cubic-bezier(.77,0,.175,1);z-index:3}
+::view-transition-old(mark),::view-transition-new(mark){height:100%;width:100%;object-fit:contain}
+@keyframes vtOpen{from{clip-path:circle(0 at var(--cx,50%) var(--cy,50%))}to{clip-path:circle(160% at var(--cx,50%) var(--cy,50%))}}
+@keyframes vtClose{from{clip-path:circle(160% at var(--cx,50%) var(--cy,50%))}to{clip-path:circle(0 at var(--cx,50%) var(--cy,50%))}}
+@keyframes vtPush{to{transform:scale(.92);filter:brightness(.35)}}
+@keyframes vtRise{from{transform:scale(.92);filter:brightness(.35)}}

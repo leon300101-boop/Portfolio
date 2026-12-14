@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About · Leon Maimon</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Leon Maimon builds products across games, B2C and AI.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About · Leon Maimon">
+<meta property="og:description" content="Leon Maimon builds products across games, B2C and AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0f0f0f;--panel:#171717;--ink:#fffdfa;--mid:#8c8c8c;--line:#262626;--gr:#0f0f0f;--pad:48px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.d{font-family:"Hanken Grotesk","DM Sans",sans-serif;font-weight:500;letter-spacing:-.03em}
+.lab{font:400 13px/1.2 "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mid)}
+header{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;padding:0 var(--pad);height:72px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-size:16px;display:flex;align-items:center;min-height:44px}
+nav.top{margin-left:auto;display:flex;gap:4px}
+nav.top a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:600;font-size:13px}
+nav.top a{border-radius:999px;border:1px solid transparent;margin:auto 0;min-height:44px}
+nav.top a:hover,nav.top a.on{border-color:var(--mid)}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.hl{padding:72px var(--pad) var(--pad);display:flex;flex-direction:column;justify-content:space-between}
+.hl .mid{margin:auto 0}
+.hero h1{font:400 clamp(30px,3.4vw,52px)/1.2 "Hanken Grotesk","DM Sans",sans-serif;letter-spacing:-.03em;color:var(--mid);max-width:17em}
+.hero h1 b{color:var(--ink);font-weight:400}
+.pt{position:relative;min-height:100vh;background:var(--panel)}
+.slot{display:grid;place-items:center;width:100%;aspect-ratio:var(--ar);background:var(--panel);border:1px dashed #8a8a8a;border-radius:12px;color:var(--mid);font:400 11px/1.4 "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+.pt .slot{position:absolute;inset:0;aspect-ratio:auto;border:0}
+.pt img{position:absolute;left:0;top:72px;width:100%;height:calc(100% - 72px);object-fit:cover;object-position:50% 6%}
+.connect a{display:flex;justify-content:space-between;max-width:560px;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;min-height:44px;align-items:center}
+.connect a:hover{border-color:var(--ink)}
+.connect a span{color:var(--mid);font-weight:400;font-size:13px}
+.connect .lab{display:block;margin-bottom:6px}
+
+section.b{display:grid;grid-template-columns:1fr 2fr;gap:48px;padding:72px var(--pad);border-top:1px solid var(--line)}
+.rows .r{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;padding:14px 24px;margin-bottom:8px;background:var(--panel);border-radius:12px;font-weight:600;font-size:15px}
+
+.rows .r span{color:var(--mid);font-weight:400;text-align:right}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--panel);border-radius:10px;padding:10px 16px;font-size:14px}
+.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.focus div{border-top:1px solid var(--ink);padding-top:14px;font:400 clamp(20px,1.8vw,26px)/1.2 "Hanken Grotesk","DM Sans",sans-serif;letter-spacing:-.025em}
+.focus small{display:block;margin-top:8px;font:400 12px/1.2 "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+footer{min-height:60vh;border-top:1px solid var(--line);padding:0 var(--pad) var(--pad);display:flex;flex-direction:column;justify-content:center;gap:32px}
+footer .big{font:400 clamp(40px,5vw,80px)/1 "Hanken Grotesk","DM Sans",sans-serif;letter-spacing:-.035em}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;font-weight:400;border:1px solid var(--ink);border-radius:999px;align-self:flex-start}
+.btn:hover{background:var(--ink);color:var(--gr)}
+.cred{padding:0 var(--pad) 32px;font-size:12px;color:var(--mid)}
+@media(max-width:860px){
+ :root{--pad:20px}header{height:64px}
+ .hero{grid-template-columns:1fr}.pt{order:-1;min-height:0;aspect-ratio:4/5}.pt img{top:64px;height:calc(100% - 64px)}.hl{padding-top:40px;gap:48px}
+ section.b{grid-template-columns:1fr;gap:20px;padding:56px var(--pad)}
+ .focus{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.logo .ls{display:none}
+@media(max-width:420px){.logo .lf{display:none}.logo .ls{display:inline}.logo{min-width:40px}nav.top a{padding:0 4px!important}}
+
+nav.top{gap:6px}
+nav.top a{border:1px solid var(--line);border-radius:999px;background:rgba(15,15,15,.55);color:var(--ink);transition:border-color .2s,background-color .2s,color .2s}
+nav.top a:hover{border-color:var(--mid)}
+nav.top a[aria-current],nav.top a.on{background:var(--ink);color:var(--gr);border-color:var(--ink)}
+@media(max-width:420px){nav.top{gap:3px}}
+
+nav.top a{border-color:#666}
+.chips button,.vb{border-color:#666}
+nav.top a:hover,.chips button:hover,.vb:hover{border-color:var(--ink)}
+nav.top a[aria-current],nav.top a.on,.chips button[aria-pressed=true],.vb[aria-current]{border-color:var(--ink)}
+
+nav.top a{border:0!important;border-radius:0;background:none!important;color:rgba(255,253,250,.75);transition:color .2s}
+nav.top a:hover{color:var(--ink)}
+nav.top a[aria-current],nav.top a.on{color:var(--ink)!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:10px}
+
+@media(max-width:860px){.pt{background:linear-gradient(var(--bg) 0,#202020 34%,#181818 62%,var(--bg) 96%)}.pt img{-webkit-mask-image:radial-gradient(ellipse 62% 78% at 50% 42%,#000 55%,transparent 100%),linear-gradient(to bottom,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 62% 78% at 50% 42%,#000 55%,transparent 100%),linear-gradient(to bottom,#000 78%,transparent 100%);mask-composite:intersect}}
+</style>
+<link rel="stylesheet" href="navigation.css">
+</head>
+<body>
+<header><a class="logo d" href="home.html"><span class="lf">Leon Maimon</span><span class="ls" aria-hidden="true">LM</span></a><nav class="top" aria-label="Site"><a href="home.html#work">Work</a><a class="on" href="about.html">About</a><a href="home.html#contact">Contact</a></nav></header>
+<main>
+  <section class="hero">
+    <div class="hl">
+      <span></span>
+      <div class="mid"><h1><b>Leon Maimon</b> builds products across games, B2C and AI.</h1></div>
+      <div class="connect"><span class="lab">Connect</span><a href="#contact" data-contact="email">Email <span>→</span></a><a href="#contact" data-contact="linkedin">LinkedIn <span>↗</span></a></div>
+    </div>
+    <figure class="pt"><img src="images/hero-portrait.webp" width="1024" height="1536" alt="Leon Maimon"></figure>
+  </section>
+
+  <section class="b"><h2 class="lab">Focus</h2>
+    <div class="focus">
+      <div>Product management<small>Specs, delivery</small></div>
+      <div>Game systems<small>LiveOps, progression</small></div>
+      <div>AI building<small>Prototypes, workflows</small></div>
+    </div>
+  </section>
+
+  <section class="b"><h2 class="lab">Experience</h2>
+    <div class="rows">
+      <div class="r">Moon Active <span>Product Level Designer &amp; Feature Run Owner · 2024–26</span></div>
+      <div class="r">Effectivate <span>Product Game Designer · 2023–24</span></div>
+      <div class="r">Self-Employed <span>Concept Artist &amp; Game Artist · 2020–22</span></div>
+      <div class="r">Hillel Israel <span>Program Manager · 2019–20</span></div>
+      <div class="r">Seedr <span>UX/UI Designer · 2014–15</span></div>
+    </div>
+  </section>
+
+  <section class="b"><h2 class="lab">Tools</h2>
+    <div class="tags"><span>Figma</span><span>Jira</span><span>Confluence</span><span>Miro</span><span>Looker</span><span>Adobe CC</span><span>Cursor</span><span>Claude Code</span><span>n8n</span><span>Git</span><span>Supabase</span><span>Firebase</span></div>
+  </section>
+
+  <section class="b"><h2 class="lab">Education</h2>
+    <div class="rows"><div class="r">Shenkar College <span>M.A. Digital Game Design &amp; Development · 2021–Present</span></div><div class="r">Jerusalem Multidisciplinary College <span>B.Des Industrial Design · 2015–2020</span></div></div>
+  </section>
+
+  <section class="b"><h2 class="lab">Languages</h2>
+    <div class="rows"><div class="r">Hebrew <span>Native</span></div><div class="r">English <span>Fluent</span></div></div>
+  </section>
+
+  <footer id="contact"><div class="big d">Write to me.</div><a class="btn" href="#contact" data-contact="email">Email</a></footer>
+  <div class="cred">© 2026 Leon Maimon</div>
+</main>
+<script>
+
+
+const CONTACT={email:'leon.maimon@gmail.com',linkedin:'https://www.linkedin.com/in/leon-maimon/'};
+document.querySelectorAll('[data-contact]').forEach(a=>{const k=a.dataset.contact,v=CONTACT[k];if(!v)return;a.href=k==='email'?'mailto:'+v:v;if(k==='linkedin'){a.target='_blank';a.rel='noopener';const sp=a.querySelector('span');if(sp)sp.textContent='↗'}});
+</script>
+<script src="navigation.js"></script>
+<link rel="stylesheet" href="micro.css">
+<script src="micro.js"></script>
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js"></script>
+</body>
+</html>

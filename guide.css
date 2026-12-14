@@ -1,0 +1,22 @@
+
+.gd{display:block;position:relative;aspect-ratio:3/5;border:0;margin:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gd:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:12px}
+.gd .body{position:absolute;inset:0;transform-origin:50% 100%}
+.gd img{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none;margin:0;object-fit:contain;object-position:50% 100%;opacity:0;pointer-events:none;-webkit-user-drag:none}
+.gd img.on{opacity:1}
+
+.reelbox{margin-top:88px}
+.gd-work{position:absolute;right:6px;bottom:100%;height:148px;margin-bottom:-6px;z-index:2}
+@media(min-width:861px){.reelbox{margin-top:0}.gd-work{right:auto;left:100%;bottom:0;height:260px;margin:0 0 0 8px}}
+
+.gd-contact{height:260px;margin:0 auto 8px}
+
+.gd-turn{height:min(52vh,420px);margin:8px auto 0;touch-action:pan-y;cursor:grab}
+.gd-turn:active{cursor:grabbing}
+.turnhint{text-align:center;margin:10px 0 0;color:#a6a6a6;font:400 13px/1 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+
+.gd-sit{height:210px;margin:0 8px -4px auto;cursor:default}
+.gd-sit::before{content:"";position:absolute;left:-6%;right:-6%;top:67%;height:10px;border-radius:5px;background:#2b2b2b}
+@media(prefers-reduced-motion:no-preference){.gd .body{animation:gdBreathe 3.8s ease-in-out infinite}}
+@keyframes gdBreathe{50%{transform:scale(1.004,1.012)}}
+section.b.gd-box{display:block}
