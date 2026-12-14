@@ -1,0 +1,51 @@
+
+.shelf{padding:72px var(--pad) 0;max-width:1100px;margin:0 auto;box-sizing:border-box;--cut:polygon(17% 0,83% 0,100% 17%,100% 83%,83% 100%,17% 100%,0 83%,0 17%)}
+.shelf ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);row-gap:8px}
+.shelf button{width:100%;height:110px;padding:0;position:relative;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.shelf button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;border-radius:12px}
+.shelf .lift{position:absolute;left:50%;top:14px;width:66px;height:66px;margin-left:-33px;transition:transform .25s cubic-bezier(.23,1,.32,1),filter .3s}
+.shelf .stage{display:block;width:100%;height:100%;perspective:420px}
+.shelf .slab{display:block;width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateX(-10deg) rotateY(38deg)}
+.shelf .slab i{position:absolute;inset:0;clip-path:var(--cut);background:var(--side)}
+.shelf .face{display:block;position:absolute;inset:0;clip-path:var(--cut);overflow:hidden;transform:translateZ(.5px);background:#222}
+.shelf .face::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,rgba(255,255,255,.16),transparent 45%,rgba(0,0,0,.22))}
+.shelf .face svg,.shelf .face img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+.shelf .face img,.shelf .face .em{filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+
+.shelf .floor{position:absolute;left:50%;top:92px;width:54px;height:8px;margin-left:-27px;border-radius:50%;background:rgba(0,0,0,.85);filter:blur(5px);box-shadow:0 0 14px 6px rgba(255,255,255,.05);transition:transform .25s,opacity .25s}
+
+.shelf .mark{position:absolute;left:50%;bottom:0;width:4px;height:4px;margin-left:-2px;border-radius:2px;background:var(--ink);opacity:0;transition:width .25s,margin .25s,opacity .25s}
+.shelf li.seen .mark{opacity:.45}
+.shelf button[aria-pressed=true] .mark{width:26px;margin-left:-13px;opacity:1}
+
+@media(hover:hover) and (pointer:fine){.shelf li:not(.off) button:hover .lift{transform:translateY(-4px);filter:brightness(1.15)}}
+.shelf li:not(.off) button:active .lift{transform:translateY(4px);transition-duration:.08s}
+.shelf li:not(.off) button[aria-pressed=true] .lift{transform:translateY(-6px);filter:brightness(1.12)}
+.shelf li:not(.off) button[aria-pressed=true] .floor{transform:scale(.75);opacity:.6}
+.shelf ul:has(button[aria-pressed=true]) li:not(.off) button[aria-pressed=false] .lift{filter:brightness(.72)}
+.shelf li.off .lift{filter:grayscale(1) brightness(.62)}
+.shelf li.off button[aria-pressed=true] .lift{filter:grayscale(1) brightness(.85)}
+.shelf .plate{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;min-height:72px;padding-right:72px}
+.shelf .plate b{display:block;font:600 20px/1.25 "Hanken Grotesk","DM Sans",sans-serif;color:var(--ink)}
+.shelf .plate span{display:block;font:400 14px/1.4 "Hanken Grotesk","DM Sans",sans-serif;color:var(--mid)}
+.shelf .plate a{flex:none;width:48px;height:48px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:10px;color:var(--ink);text-decoration:none;transition:background-color .15s,color .15s,transform .12s cubic-bezier(.23,1,.32,1)}
+.shelf .plate a i{width:22px;height:20px;background:currentColor;clip-path:polygon(0 38%,52% 38%,52% 6%,100% 50%,52% 94%,52% 62%,0 62%);transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.shelf .plate a:active{transform:scale(.94)}
+.shelf .plate a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){.shelf .plate a:hover{background:var(--ink);color:#0f0f0f}.shelf .plate a:hover i{transform:translateX(3px)}}
+.shelf .plate a[hidden]{display:none}
+@media(min-width:861px){
+ .shelf ul{grid-template-columns:repeat(8,1fr)}
+ .shelf button{height:128px}.shelf .lift{width:82px;height:82px;margin-left:-41px}.shelf .floor{top:110px;width:66px;margin-left:-33px}
+ .shelf .plate{justify-content:center;padding:0;text-align:center}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .shelf li{transition:opacity .3s ease calc(var(--i)*55ms),translate .5s cubic-bezier(.34,1.5,.64,1) calc(var(--i)*55ms)}
+ .shelf.wait li{opacity:0;translate:0 -24px}
+ .shelf li:not(.off) button[aria-pressed=false] .stage{animation:shelfSway 4.8s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.7s)}
+ .shelf li.off button[aria-pressed=true] .stage{animation:shelfNo .4s ease-in-out}
+}
+@keyframes shelfSway{from{transform:translateX(-4px) rotate(-1.5deg)}to{transform:translateX(4px) rotate(1.5deg)}}
+@keyframes shelfNo{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.shelf .lift,.shelf .floor,.shelf .mark{transition:none}}
