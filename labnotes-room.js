@@ -53,7 +53,7 @@ window.LN_ROOM=function(host){
  host.innerHTML=`<span class="lr" role="group" aria-label="Playable control room">
  <span class="sb"><span>9:41</span><span aria-hidden="true">▾ ◢ ▮</span></span>
  <span class="tabs" data-r="tabs"></span>
- <span class="stage"><span class="mini" data-r="mini"></span><svg class="scene" data-r="scene" viewBox="0 0 360 450" role="img" aria-label="Users, a balancer, servers and a database"></svg></span>
+ <span class="stage"><span class="mini" data-r="mini"></span><svg class="scene" data-r="scene" viewBox="0 -16 360 466" role="img" aria-label="Users, a balancer, servers and a database"></svg></span>
  <span class="say" data-r="say" aria-live="polite"></span>
  <span class="stats" data-r="stats"></span>
  <span class="tools" data-r="tools"></span>
@@ -116,7 +116,7 @@ window.LN_ROOM=function(host){
   });
   if(s.rep<2&&INC[s.k].levers.includes('rep')){const x=298,y=400;o+=key('rep','Add a copy',[x-34,y-50,68,84],S('database',x,y,'ghost',.66)+plus(x,y-30)+tx(x,y+30,'add','#aaa',13))}
   const b=Math.min(12,Math.round(s.q/10));
-  if(b){for(let i=0;i<b;i++)o+=S('count',44+(i%4)*18,96+Math.floor(i/4)*15,'orange',1);o+=tx(62,80,'waiting',V,13.5)}
+  if(b){for(let i=0;i<b;i++)o+=S('count',44+(i%4)*18,112+Math.floor(i/4)*15,'orange',1);o+=tx(62,68,'waiting',V,13.5)}
   return o;
  }
  function draw(){
