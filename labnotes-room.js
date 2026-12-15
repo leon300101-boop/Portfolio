@@ -24,10 +24,10 @@ function css(){
 .lr .tabs button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
 .lr .goal{display:block;padding:8px 18px 0;color:#bbb;font-size:14.5px;min-height:3.1em}
 .lr svg.scene{display:block;width:100%;height:auto;direction:ltr}
-.lr .say{margin:0 16px;background:#fff;color:#000;border-radius:16px;padding:11px 14px;font-weight:700;line-height:1.25;min-height:3.9em;display:flex;align-items:center}
-.lr .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.2em,1fr));gap:6px;padding:12px 16px 4px}
-.lr .stats b{display:block;white-space:nowrap;font:600 26px/1 "Hanken Grotesk","DM Sans",sans-serif;font-variant-numeric:tabular-nums}
-.lr .stats b em{font:500 12px/1 "DM Sans",system-ui,sans-serif;color:#bbb;margin-left:2px}
+.lr .say{margin:0 16px;background:#fff;color:#000;border-radius:16px;padding:11px 14px;font-weight:700;line-height:1.25;min-height:3.3em;display:flex;align-items:center}
+.lr .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(4em,1fr));gap:4px;padding:10px 14px 2px}
+.lr .stats b{display:block;white-space:nowrap;font:600 23px/1 "Hanken Grotesk","DM Sans",sans-serif;font-variant-numeric:tabular-nums}
+.lr .stats b em{font:500 11px/1 "DM Sans",system-ui,sans-serif;color:#bbb;margin-left:1px}
 .lr .stats i{display:block;white-space:nowrap;font-style:normal;font-size:12px;color:#999;margin-top:2px;min-height:1.3em}
 .lr .stats small{display:block;font-size:12.5px;color:#bbb;line-height:1.15}
 .lr .stats .bad b{color:var(--on)}
@@ -38,8 +38,8 @@ function css(){
 .lr .tools button.main{background:#fff;color:#000;box-shadow:0 5px 0 #8d8d8d}.lr .tools button.main small{color:#555}
 .lr .tools button.no{background:var(--on);color:#000;box-shadow:0 5px 0 #5c4099}.lr .tools button.no small{color:#000}
 .lr .tools button:disabled{opacity:.35;cursor:default}
-.lr .mini{display:flex;gap:8px;padding:2px 16px 6px;align-items:center;color:#aaa;font-size:13px}
-.lr .mini button{background:#1c1c1c;border:0;border-radius:99px;min-height:44px;min-width:44px;font-weight:700;font-size:20px}
+.lr .stage{position:relative;display:block}.lr .mini{position:absolute;left:8px;top:6px;display:flex;gap:6px;direction:ltr;z-index:1}
+.lr .mini button{background:#1c1c1c;border:1px solid #333;border-radius:99px;min-height:44px;min-width:44px;font-weight:700;font-size:20px}
 .lr .mini span{flex:1;text-align:center}
 .lr :focus-visible{outline:3px solid var(--on);outline-offset:2px}
 .lr .key{cursor:pointer}.lr .lift{transition:transform .12s cubic-bezier(.23,1,.32,1)}
@@ -52,12 +52,10 @@ window.LN_ROOM=function(host){
  css();
  host.innerHTML=`<span class="lr" role="group" aria-label="Playable control room">
  <span class="sb"><span>9:41</span><span aria-hidden="true">▾ ◢ ▮</span></span>
- <h3>Control room</h3><span class="tabs" data-r="tabs"></span>
- <span class="goal" data-r="goal"></span>
- <svg class="scene" data-r="scene" viewBox="0 0 360 400" role="img" aria-label="Users, a balancer, servers and a database"></svg>
+ <span class="tabs" data-r="tabs"></span>
+ <span class="stage"><span class="mini" data-r="mini"></span><svg class="scene" data-r="scene" viewBox="0 0 360 450" role="img" aria-label="Users, a balancer, servers and a database"></svg></span>
  <span class="say" data-r="say" aria-live="polite"></span>
  <span class="stats" data-r="stats"></span>
- <span class="mini" data-r="mini"></span>
  <span class="tools" data-r="tools"></span>
  <span class="nb" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M10 2 4 7l6 5z"/></svg><svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5"/></svg><svg viewBox="0 0 14 14"><rect x="2" y="2" width="10" height="10" rx="2"/></svg></span>
 </span>`;
@@ -96,8 +94,8 @@ window.LN_ROOM=function(host){
 
  function layout(){
   const k=INC[s.k].key,show=s.n<ML&&k!=='stale'&&!(k==='dead'&&s.over),cnt=s.n+(show?1:0),sp=Math.min(70,330/cnt),sc=cnt>5?.6:cnt>3?.72:.85;
-  SL=[];for(let i=0;i<cnt;i++)SL.push({x:180+(i-(cnt-1)/2)*sp,y:215,i,sc,ghost:i>=s.n,dead:s.dead&&!s.over&&i===1,standby:s.dead&&s.over&&i===1});
-  DBP=[{x:180,y:340,sc:.82,src:true}];if(s.rep>=1)DBP.push({x:62,y:340,sc:.66});if(s.rep>=2)DBP.push({x:298,y:340,sc:.66});
+  SL=[];for(let i=0;i<cnt;i++)SL.push({x:180+(i-(cnt-1)/2)*sp,y:250,i,sc,ghost:i>=s.n,dead:s.dead&&!s.over&&i===1,standby:s.dead&&s.over&&i===1});
+  DBP=[{x:180,y:400,sc:.82,src:true}];if(s.rep>=1)DBP.push({x:62,y:400,sc:.66});if(s.rep>=2)DBP.push({x:298,y:400,sc:.66});
  }
  function scene(){
   layout();const m=calc();let o='';
@@ -116,7 +114,7 @@ window.LN_ROOM=function(host){
    if(d.src)o+=S('database',d.x,d.y,'white',d.sc)+tx(d.x,d.y+30,'source','#fff',13.5)+tx(d.x,d.y-48*d.sc-8,'v'+s.ver,'#fff',14);
    else{const old=s.copyVer<s.ver;o+=S('database',d.x,d.y,old?'orange':'white',d.sc)+tx(d.x,d.y+30,old?'old copy':'copy','#fff',13)+tx(d.x,d.y-48*d.sc-8,'v'+s.copyVer,old?V:'#fff',14)}
   });
-  if(s.rep<2&&INC[s.k].levers.includes('rep')){const x=298,y=340;o+=key('rep','Add a copy',[x-34,y-50,68,84],S('database',x,y,'ghost',.66)+plus(x,y-30)+tx(x,y+30,'add','#aaa',13))}
+  if(s.rep<2&&INC[s.k].levers.includes('rep')){const x=298,y=400;o+=key('rep','Add a copy',[x-34,y-50,68,84],S('database',x,y,'ghost',.66)+plus(x,y-30)+tx(x,y+30,'add','#aaa',13))}
   const b=Math.min(12,Math.round(s.q/10));
   if(b){for(let i=0;i<b;i++)o+=S('count',44+(i%4)*18,96+Math.floor(i/4)*15,'orange',1);o+=tx(62,80,'waiting',V,13.5)}
   return o;
@@ -124,10 +122,10 @@ window.LN_ROOM=function(host){
  function draw(){
   const m=calc(),c=INC[s.k],act=document.activeElement,keep=root.contains(act)&&act.dataset.a?act.dataset.a:'';
   $('scene').innerHTML=`<g>${scene()}</g><g data-r="mv" pointer-events="none"></g>`;
-  $('goal').textContent=c.goal;$('say').textContent=text();
+  $('say').textContent=text();
   const w=s.was,cell=(n,v,was,bad,u='')=>`<span class="${bad?'bad':''}"><small>${n}</small><b>${v}${u?'<em>'+u+'</em>':''}</b><i>${was!==v?'was '+was+u:'&nbsp;'}</i></span>`;
   $('stats').innerHTML=cell('Waiting',Math.round(s.q),w.queue,s.q>20)+cell('Response',m.resp,w.resp,m.resp>160,' ms')+cell('Errors',m.err,w.err,m.err>1,'%')+cell('Cost',m.cost,w.cost,false);
-  $('mini').innerHTML=`<button data-a="less" aria-label="Less traffic">−</button><span>${s.load} requests a second</span><button data-a="more" aria-label="More traffic">+</button>`;
+  $('mini').innerHTML=`<button data-a="less" aria-label="Less traffic">−</button><button data-a="more" aria-label="More traffic">+</button>`;
   $('tools').innerHTML=c.levers.map((k,i)=>{const l=lev[k];return `<button class="${i===0?'main':''}${k==='over'&&s.dead&&!s.over?' no':''}" data-a="lv${k}" ${l.dis()?'disabled':''}>${l.label()}<small>${l.sub}</small></button>`}).join('')+(c.key==='stale'?'':'');
   if(keep){const t=root.querySelector('[data-a="'+keep+'"]');if(t&&!t.disabled)t.focus({preventScroll:true})}
  }

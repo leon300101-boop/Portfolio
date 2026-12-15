@@ -112,7 +112,9 @@ footer .big{font:400 clamp(30px,3.4vw,52px)/1.1 "Hanken Grotesk","DM Sans",sans-
  .feed{padding:100px var(--pad) 80px}.xp{padding-bottom:90px}
 }
 @media(max-width:420px){.logo .lf{display:none}.logo .ls{display:inline}.logo{min-width:40px}}
-@media(max-width:560px){.cols{grid-template-columns:repeat(2,1fr)}}
+
+.card .nm{white-space:normal}
+@media(max-width:560px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 nav.top{gap:6px}
@@ -287,8 +289,6 @@ nav.top a[aria-current],nav.top a.on{color:var(--ink)!important;text-decoration:
 .card.has-art .slot.p-lock{background:linear-gradient(#10233a,#1d4f73)}
 .p-lock .ph{left:8cqw;top:8cqw;width:53cqw;filter:drop-shadow(0 3cqw 5cqw rgba(0,0,0,.5))}
 .p-lock .g{right:5cqw;width:44cqw;filter:drop-shadow(0 2cqw 3cqw rgba(0,0,0,.55))}.p-lock .g1{top:24cqw}.p-lock .g2{top:54cqw}.p-lock .g3{top:84cqw}
-.p-lock .pill{right:5cqw;top:5cqw;width:15cqw;height:15cqw;border-radius:50%;background:rgba(20,23,28,.92)}
-.p-lock svg{right:8.5cqw;top:8cqw;width:8cqw;fill:none;stroke:#fffdfa;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 
 .card.has-art .slot.p-towns{background:#230833}
 .p-towns .town{inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1) brightness(.72)}
@@ -387,7 +387,7 @@ const P=[
  {k:'push',title:'Push or Collect',tag:'Solo · Game, end to end',ar:'4/5',t:['games'],w:{recruiter:10,everyone:10}},
  {k:'boot',title:'Lab Notes',href:'project.html?p=lab-notes',tag:'Solo · App, live in pilot',ar:'4/5',t:['b2c','games'],w:{recruiter:12,everyone:12}},
  {k:'jenny',title:'Jenny Maimon',tag:'Client website · Solo, end to end',ar:'4/5',t:['b2c'],w:{recruiter:13,everyone:13}},
- {k:'lock',title:'Accessible Brain Training',tag:'Effectivate · Product Game Designer',lock:1,ar:'4/5',t:['games','b2c'],w:{recruiter:6,everyone:6}},
+ {k:'lock',title:'Accessible Brain Training',tag:'Effectivate · Product Game Designer',ar:'4/5',t:['games','b2c'],w:{recruiter:6,everyone:6}},
 ];
 
 const AUD=[['recruiter','Recruiter'],['everyone','Everyone']];
@@ -406,7 +406,7 @@ const ART={
  nim:'<img loading="lazy" decoding="async" class="bg2" src="images/work/nim-tile-bg.webp" alt=""><img loading="lazy" decoding="async" class="moons" src="images/work/nim-app-icon.webp" alt=""><span class="back"><img loading="lazy" decoding="async" src="images/work/nim-step.jpg" alt=""></span><span class="phone hero-el"><img loading="lazy" decoding="async" src="images/work/nim-diary.jpg" alt=""></span><span class="cd"><img loading="lazy" decoding="async" src="images/work/nim-metrics-2.webp" alt=""></span><img loading="lazy" decoding="async" class="who" src="images/work/nim-specialist-tag.png" alt="">',
  comp:'<img loading="lazy" decoding="async" class="bg2" src="images/work/comp-tile-bg.webp" alt=""><img loading="lazy" decoding="async" class="ic" src="images/work/comp-app-icon.webp" alt=""><span class="back"><img loading="lazy" decoding="async" src="images/work/cg-shabbat-dark2.webp" alt=""></span><span class="phone hero-el"><img loading="lazy" decoding="async" src="images/work/cg-aligned-dark2.webp" alt=""></span><span class="cd"><img loading="lazy" decoding="async" src="images/work/cg-card-dark2.jpg" alt=""></span>',
  towns:'<img loading="lazy" decoding="async" class="town" src="images/work/towns-night.webp" alt=""><span class="shade"></span><img loading="lazy" decoding="async" class="cast hero-el" src="images/work/towns-cast.webp" alt=""><img loading="lazy" decoding="async" class="logo-t" src="images/work/towns-logo.webp" alt="">',
- lock:'<img loading="lazy" decoding="async" class="ph hero-el" src="images/work/eff-phone2.webp" alt=""><img loading="lazy" decoding="async" class="g g1" src="images/work/eff-blocks2.webp" alt=""><img loading="lazy" decoding="async" class="g g2" src="images/work/eff-bubbles2.webp" alt=""><img loading="lazy" decoding="async" class="g g3" src="images/work/eff-balls2.webp" alt=""><span class="pill"></span><svg viewBox="0 0 48 56" aria-hidden="true"><rect x="6" y="24" width="36" height="28" rx="6"/><path d="M14 24v-9a10 10 0 0 1 20 0v9"/><path d="M24 35v6"/></svg>'
+ lock:'<img loading="lazy" decoding="async" class="ph hero-el" src="images/work/eff-phone2.webp" alt=""><img loading="lazy" decoding="async" class="g g1" src="images/work/eff-blocks2.webp" alt=""><img loading="lazy" decoding="async" class="g g2" src="images/work/eff-bubbles2.webp" alt=""><img loading="lazy" decoding="async" class="g g3" src="images/work/eff-balls2.webp" alt="">'
 };
 const num=()=>innerWidth>1100?4:2;
 function render(){

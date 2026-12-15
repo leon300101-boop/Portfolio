@@ -237,7 +237,7 @@ const STATIC_CSS=`
 .lsp .ln-step{display:grid;grid-template-columns:7cqw 1fr;gap:3cqw;align-items:start}
 .lsp .ln-dot{width:7cqw;height:7cqw;border-radius:50%;border:2px solid #555;display:grid;place-items:center;font-size:.8em;font-weight:700;margin-top:3cqw;background:#000;position:relative;z-index:1}
 .lsp .ln-dot.ln-now{background:#9a6bff;border-color:#9a6bff;color:#000}
-.lsp .ln-path::before{content:"";position:absolute;left:8.5cqw;top:8cqw;bottom:6cqw;width:2px;background:#333}
+.lsp .ln-path::before{content:"";position:absolute;inset-inline-start:8.5cqw;top:8cqw;bottom:6cqw;width:2px;background:#333}
 .lsp .ln-step ul{list-style:none;margin-top:1.6cqw;display:grid;gap:.8cqw;font-size:.88em;color:#444}
 .lsp .ln-step ul li:first-child{font-weight:700;color:#000}
 .lsp .ln-step .ln-c b{margin:0}

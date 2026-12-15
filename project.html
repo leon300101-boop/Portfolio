@@ -414,6 +414,284 @@ main a.nxt:hover .nxt-go{transform:translateX(6px)}
 <script src="labnotes-sims.js"></script>
 <script>(function(){const c=document.getElementById('case-lab-notes').content;c.querySelectorAll('[data-s]').forEach(e=>e.innerHTML=LN_SCREEN(e.dataset.s));c.querySelector('[data-mark]').innerHTML=LN_MARK})();</script>
 
+<template id="case-accessible-brain-training">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap");
+:root{--ink:#fffdfa;--mid:#c3cdd1;--line:#2c3038;--panel:#191c22;--bg:#0f0f0f;--gr:#0f0f0f;--bar:#0f7482;--deep:#083942;--water:#0f6672;--mint:#eefcf3;--navy:#14324f;--play:#f6921e;--ground:#0f0f0f;--soft:#c3cdd1;--pad:48px}
+*{box-sizing:border-box;margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+p{text-wrap:pretty}
+body{background:var(--ground);color:#f4f7f8;font:400 19px/1.55 "DM Sans",sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+h1,h2,.gname{font-family:"Hanken Grotesk","DM Sans",sans-serif;letter-spacing:-.035em;line-height:1.02;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,72px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+
+.dive{position:relative;display:grid;grid-template:"t b" auto "x b" 1fr / minmax(0,5fr) minmax(0,7fr);column-gap:clamp(24px,4vw,72px);min-height:max(640px,100svh);padding:clamp(96px,15vh,150px) var(--pad) 40px;background:linear-gradient(var(--bar),var(--water) 30%,var(--deep) 88%)}
+.dive h1{font-size:clamp(46px,6vw,96px);margin-bottom:20px}
+.ttl{grid-area:t}.intro{grid-area:x;margin-top:28px;max-width:31em}
+.role{font-size:19px;color:#d8f0f1}
+.intro p{color:#d8f0f1}
+.board{grid-area:b;position:relative;display:flex;flex-direction:column;min-height:480px}
+.sea{position:relative;flex:1;min-height:380px}
+.bub{position:absolute;left:var(--x);top:var(--y);width:var(--d);aspect-ratio:1;translate:-50% -50%;border:0;border-radius:50%;padding:0;
+ background:radial-gradient(circle at 68% 26%,#fff 0 5%,#fff0 6%),radial-gradient(circle at 30% 24%,#ffffffb3 0,#fff0 26%),radial-gradient(circle at 50% 50%,#ffffff0a 48%,#7ff3ee66 64%,#d9fffb 70%);
+ box-shadow:0 0 0 2px #c9fbf788,inset 0 -14px 30px #22d3c955,inset 12px 0 26px #a78bfa44;transition:scale .18s cubic-bezier(.23,1,.32,1),box-shadow .18s,background-color .18s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.bub:active{scale:.93}
+.bub.lit{background-color:#ffb02e;scale:1.1;box-shadow:0 0 0 5px #fff,0 0 70px #ffb02ecc}
+.bub.no{background-color:#0a2730;scale:.94}
+.sea.wait .bub{cursor:default}
+@media(prefers-reduced-motion:no-preference){.sea.idle .bub{animation:bob 5s ease-in-out infinite alternate;animation-delay:var(--t)}}
+@keyframes bob{from{transform:translateY(-7px)}to{transform:translateY(9px)}}
+.e-bar{display:flex;align-items:center;gap:20px;min-height:72px}
+.go{flex:none;min-width:136px;min-height:64px;border:0;border-radius:10px;background:var(--play);color:#201000;font-weight:700;font-size:22px}
+.go[hidden]{display:none}
+.say{font-size:20px;font-weight:500;line-height:1.35}
+.trace{display:flex;align-items:flex-end;gap:6px;height:64px;margin-left:auto}
+.trace i{width:14px;height:calc(var(--n)*10px);border-radius:3px;background:#ffb02e}
+.trace i.miss{background:none;box-shadow:inset 0 0 0 2px #ffffff99}
+.fine{font-size:15px;color:#b4dcdf;margin-top:8px}
+
+
+.games{background:var(--mint);color:var(--navy);padding:clamp(72px,9vw,140px) var(--pad)}
+.pick{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:end;margin-top:clamp(28px,4vw,56px)}
+.stage{width:100%;aspect-ratio:720/456;border-radius:clamp(18px,2.4vw,32px);object-fit:cover}
+.gname{font-size:clamp(30px,3.2vw,46px)}
+.gskill{font-size:20px;margin:12px 0 28px;min-height:3.1em}
+.th{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.th button{padding:0;border:0;background:none;border-radius:12px;overflow:hidden;opacity:.72;transition:opacity .15s,box-shadow .15s}
+.th button:hover{opacity:1}.th button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px var(--mint),0 0 0 7px var(--play)}
+.th :focus-visible,.games :focus-visible{outline-color:var(--navy)}
+
+.why{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,88px);align-items:center;padding:clamp(80px,10vw,160px) var(--pad)}
+.why .lg{font:500 clamp(28px,3.4vw,50px)/1.15 "Hanken Grotesk",sans-serif;letter-spacing:-.025em;margin:28px 0}
+.why p{color:var(--soft);max-width:33em}.why .lg{color:#fff;max-width:20em}
+.why img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px}
+.how{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,110px);align-items:center;padding:0 var(--pad) clamp(88px,10vw,160px)}
+.how ul{list-style:none;padding:0;margin-top:36px;display:grid;gap:28px;color:var(--soft);max-width:30em}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vw,36px);max-width:660px;width:100%;justify-self:center}
+.duo>:last-child{margin-top:clamp(28px,5vw,72px)}
+.end{padding:40px var(--pad) 110px;color:var(--soft);text-align:center}
+@media(max-width:860px){
+ body{font-size:18px}
+ .dive{grid-template:"t" auto "b" auto "x" auto / minmax(0,1fr);padding:80px 20px 56px;min-height:0}
+ .dive h1{font-size:clamp(40px,11.6vw,54px);margin-bottom:10px}.role{font-size:17px}
+ .board{min-height:0;margin-top:4px}.sea{flex:none;height:min(410px,50svh);min-height:340px}
+ .intro{margin-top:36px}
+ .pick,.why,.how{grid-template-columns:minmax(0,1fr)}
+ .games{padding:64px 20px}.stage{width:100%}
+ .gskill{min-height:3.1em;margin-bottom:18px}
+ .why img{order:-1}
+}
+.fx{--blue:#2f7fd0;--navy:#2b3a5e;--orange:#f28b1d;--ink:#1e2a44;--soft:#6a7690;--page:#eef1f6}
+.fx *{box-sizing:border-box;margin:0;padding:0}
+.fx .phone{--w:100%;width:var(--w);container-type:inline-size;direction:rtl;font-family:Heebo,sans-serif}
+.fx .body{padding:2.6cqw;border-radius:13cqw;background:#090c12;box-shadow:inset 0 0 0 .7cqw #454d5c,0 6cqw 14cqw #0009}
+.fx .scr{border-radius:10.6cqw;overflow:hidden;background:var(--page);color:var(--ink);height:200cqw;display:flex;flex-direction:column;position:relative}
+.fx .sb{height:8cqw;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 7cqw 1.4cqw;color:#fff;font:700 3.4cqw/1 "DM Sans",sans-serif;background:var(--blue);direction:ltr;position:relative}
+.fx .sb.l{background:var(--page);color:var(--ink)}
+.fx .sb::after{content:"";position:absolute;left:50%;top:1.6cqw;width:26cqw;height:5.4cqw;margin-left:-13cqw;border-radius:3cqw;background:#05070b}
+.fx .sb em{display:flex;gap:1.2cqw;align-items:center;font-style:normal;font-size:2.8cqw}
+.fx .sb i{display:block;width:5.2cqw;height:2.4cqw;border-radius:.7cqw;background:#fff;border:.3cqw solid #fff}
+.fx .sb.l i{background:var(--ink);border-color:var(--ink)}
+.fx .top{flex:none;display:flex;align-items:center;justify-content:space-between;padding:3cqw 4cqw 2cqw;direction:ltr}
+.fx .logo{height:6.2cqw;width:auto}
+.fx .cluster{display:flex;gap:2cqw;align-items:center}
+.fx .coin,.fx .av{width:9cqw;height:9cqw;display:block;flex:none}
+.fx .coin{position:relative}
+.fx .coin svg{position:absolute;inset:0;width:100%;height:100%}
+.fx .coin img{position:absolute;left:50%;top:50%;width:46%;height:auto;transform:translate(-50%,-50%)}
+.fx .bell{width:7cqw;height:7cqw;fill:#111}
+.fx .main{flex:1;overflow:hidden;padding:2cqw 3cqw 0;display:flex;flex-direction:column;gap:2.2cqw}
+.fx .card{background:#fff;border-radius:3cqw;padding:3.4cqw 3.8cqw;box-shadow:0 .4cqw 1.6cqw #1e2a4418;border:.3cqw solid #e3e7ef}
+.fx .card h3{font:800 5.2cqw/1.2 Heebo,sans-serif}
+.fx .card p{font-size:3.5cqw;color:#3d4963;margin-top:1.2cqw}
+.fx .hello{min-height:44cqw;display:flex;flex-direction:column}
+.fx .hello h3{font-size:5.2cqw}
+.fx .hello p{font-size:3.8cqw;margin-top:2cqw}
+.fx .hello p b{text-decoration:underline;color:var(--ink)}
+.fx .car{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:2cqw;direction:ltr}
+.fx .car i{width:2cqw;height:2cqw;border-radius:50%;background:#cfd4de}
+.fx .car i.on{background:var(--orange)}
+.fx .car s{display:grid;place-items:center;width:7cqw;height:7cqw;border-radius:50%;background:#f1f2f6;text-decoration:none}
+.fx .car s.o{background:#fbe3c8}
+.fx .car s svg{width:3cqw;height:3cqw;fill:none;stroke:#444;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fx .goal{display:flex;align-items:center;justify-content:space-between;gap:3cqw}
+.fx .goal .sq{display:flex;gap:1.4cqw;direction:ltr}
+.fx .goal .sq i{width:6.4cqw;height:6.4cqw;border:.4cqw solid #b9b3b0;border-radius:1.2cqw;background:#faf8f6}
+.fx .week{padding-bottom:3cqw}
+.fx .rowp{position:relative;margin-top:4cqw;height:20cqw}
+.fx .piece{position:absolute;top:0;width:9cqw}
+.fx .steps{position:absolute;left:0;right:0;bottom:0;display:flex;gap:.6cqw;direction:rtl}
+.fx .steps b{flex:1;height:9cqw;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 4cqw/1 Heebo;clip-path:polygon(18% 0,100% 0,100% 0,82% 50%,100% 100%,18% 100%,0 50%);filter:none}
+.fx .title2{font:800 8cqw/1.1 Heebo;text-align:center;padding:4cqw 0 2cqw}
+.fx .nav{flex:none;background:#fff;display:flex;justify-content:space-around;padding:2.4cqw 1cqw 2.4cqw;border-top:.3cqw solid #e2e6ee}
+.fx .nav span{display:grid;justify-items:center;gap:.8cqw;font:700 2.6cqw/1.1 Heebo;color:#1e2a44;min-width:12cqw}
+.fx .nav span.on{color:var(--orange)}
+.fx .nav svg{width:5.4cqw;height:5.4cqw;fill:currentColor}
+.fx .saf{flex:none;background:#f3f4f7;padding:2.2cqw 4cqw 1.2cqw}
+.fx .saf .url{display:flex;align-items:center;justify-content:space-between;background:#e4e6eb;border-radius:2.4cqw;padding:2.2cqw 3cqw;font:500 3.6cqw/1 "DM Sans";color:#111;direction:ltr}
+.fx .saf .url b{font-weight:500;color:#222}
+.fx .saf .tb{display:flex;justify-content:space-around;margin-top:2.6cqw;color:#2f7ad0}
+.fx .saf .tb svg{width:5.6cqw;height:5.6cqw;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fx .hb{flex:none;height:4.6cqw;display:grid;place-items:center;background:#f3f4f7}
+.fx .hb::after{content:"";width:30cqw;height:1.1cqw;border-radius:1cqw;background:#1e2a44}
+.fx 
+.bar{flex:none;display:flex;align-items:center;justify-content:flex-start;padding:2cqw 4cqw 0;font:700 4cqw Heebo;gap:2cqw}
+.fx .bar u{display:grid;place-items:center;width:6.6cqw;height:6.6cqw;border-radius:50%;background:#222c3c;text-decoration:none}
+.fx .bar u svg{width:3cqw;height:3cqw;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fx .h2row{display:flex;justify-content:space-between;align-items:center;padding:0 1cqw}
+.fx .h2row h2{font:800 7cqw/1.2 Heebo}
+.fx .sel{display:flex;align-items:center;gap:1.4cqw;background:#fff;border-radius:5cqw;padding:1.6cqw 3cqw;font:500 3.2cqw/1 Heebo;box-shadow:0 .3cqw 1cqw #0002}
+.fx .sel svg{width:3cqw;height:3cqw;fill:none;stroke:#333;stroke-width:1.6}
+.fx .res .tr{display:flex;align-items:center;justify-content:space-between;direction:ltr}
+.fx .res .stat{display:flex;align-items:center;gap:2cqw;direction:rtl}
+.fx .res .stat b{font:800 4.6cqw/1 Heebo;display:block}
+.fx .res .stat span{font:400 2.6cqw/1.2 Heebo;color:var(--soft);display:block;margin-top:.6cqw}
+.fx .tick{width:6cqw;height:6cqw;border-radius:50%;background:#1e2a44;display:grid;place-items:center}
+.fx .tick svg{width:4cqw;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fx .cbtn{width:7cqw;height:7cqw;border-radius:50%;background:#f4c6b0;display:grid;place-items:center}
+.fx .cbtn svg{width:3.4cqw;fill:none;stroke:#8c3a1b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fx .chart{display:flex;justify-content:space-between;align-items:flex-end;height:36cqw;margin-top:2cqw;direction:ltr;padding:0 3cqw}
+.fx .chart div{display:grid;justify-items:center;align-content:end;width:11cqw}
+.fx .chart em{font-style:normal;font:700 2.7cqw/1 Heebo;border:.4cqw solid #c3c8d4;background:#fff;border-radius:50%;width:8.4cqw;height:8.4cqw;display:grid;place-items:center;margin-bottom:-1.6cqw;z-index:1;color:#333}
+.fx .chart u{display:block;width:2.4cqw;border-radius:1.2cqw;background:#666}
+.fx .chart .cur em{border-color:var(--orange);background:#e8602a;color:#fff}
+.fx .chart .cur u{background:#e8602a}
+.fx .cap{font-size:3cqw;color:var(--soft);text-align:center;margin-top:2cqw;padding-bottom:2cqw;border-bottom:.3cqw solid #eceff4}
+.fx .dur{display:flex;align-items:center;justify-content:flex-end;gap:2cqw;margin-top:2cqw;font:500 3.3cqw Heebo}
+.fx .pie{width:5cqw;height:5cqw;border-radius:50%;background:conic-gradient(#fff 0 25%,#1e2a44 0);border:.4cqw solid #1e2a44}
+.fx .skills{background:linear-gradient(#fff,#e8f2f9)}
+.fx .skills h3{margin-bottom:1.4cqw}
+.fx .sk{display:flex;align-items:center;gap:2.4cqw;padding:1.3cqw 0;border-top:.3cqw solid #e0e6ee;font:500 3.8cqw Heebo;direction:rtl}
+.fx .sk .ic{width:8cqw;height:8cqw;border-radius:50%;background:#e4e8ee;display:grid;place-items:center;flex:none}
+.fx .sk .ic svg{width:4.6cqw;height:4.6cqw;fill:none;stroke:#46506a;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.fx .sk .nm{flex:1}
+.fx .sk .nm small{display:block;font-size:2.6cqw;color:var(--soft)}
+.fx .chip{display:inline-flex;align-items:center;gap:1.4cqw;padding:.8cqw 1.6cqw .8cqw 3cqw;border-radius:5cqw;border:.3cqw solid #d6dbe6;background:#fff;font:500 3cqw/1 Heebo;color:#333;direction:rtl;min-width:19cqw;justify-content:space-between}
+.fx .chip i{width:5cqw;height:5cqw;border-radius:50%;display:grid;place-items:center;flex:none}
+.fx .chip i svg{width:2.8cqw;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fx .chip.eq i{background:#2a74d6}
+.fx .chip.dn i{background:#e0662a}
+.fx .chip.up i{background:#2b3a5e}
+.fx .sk .cv{width:6cqw;height:6cqw;border-radius:50%;background:#e6c9c3;display:grid;place-items:center;flex:none}
+.fx .sk .cv svg{width:3cqw;fill:none;stroke:#7a3b2d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fx .sk .sp{width:19cqw}
+.fx{width:100%;min-width:0}
+header.site{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;padding:0 var(--pad);height:72px;background:var(--bar)}
+.logo{font-size:16px;display:flex;align-items:center;min-height:44px}.logo .ls{display:none}
+@media(min-width:861px){nav.top{margin-left:auto;display:flex;gap:4px}nav.top a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:600;font-size:13px}nav.top a[aria-current],nav.top a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:10px}}
+@media(max-width:860px){:root{--pad:20px}header.site{height:64px}}
+@media(max-width:420px){.logo .lf{display:none}.logo .ls{display:inline}}
+nav.chap,nav.chap .peek{background:var(--bar)!important}main>a.nxt{margin-top:24px}
+.cred{padding:24px var(--pad);font-size:13px;color:var(--soft)}
+main a.nxt{position:relative;display:flex;align-items:flex-end;gap:16px;width:100%;max-width:640px;margin:112px 0 8px;padding:150px 24px 24px;border-radius:28px;background:var(--nb);color:#fffdfa;text-align:left;font-weight:400}
+main>a.nxt{width:min(640px,calc(100% - 2*var(--pad)));margin:96px auto 92px}
+main a.nxt img{position:absolute;transition:transform .25s}
+main a.nxt img.pig{right:8px;top:-72px;width:230px;height:220px;max-width:none;object-fit:contain;object-position:bottom;filter:drop-shadow(0 14px 18px #0007);-webkit-mask:linear-gradient(#000 58%,transparent 97%);mask:linear-gradient(#000 58%,transparent 97%)}
+main a.nxt img.app{right:28px;top:-36px;width:150px;height:150px;border-radius:34px;object-fit:cover;rotate:6deg;box-shadow:0 18px 30px #0008}
+main a.nxt:hover img{transform:translateY(-8px)}
+main a.nxt .nxt-txt{margin-right:auto;min-width:0}
+main a.nxt small{display:block;font:700 14px/1.4 "DM Sans",sans-serif;letter-spacing:0;color:var(--nc);margin-bottom:6px}
+main a.nxt b{display:block;font:700 clamp(32px,5vw,52px)/1.04 "Hanken Grotesk","DM Sans",sans-serif;letter-spacing:-.03em;text-wrap:balance}
+main a.nxt .nxt-line{display:block;font-size:17px;line-height:1.5;opacity:.82;margin-top:10px}
+main a.nxt .nxt-go{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--nc);color:#141414;transition:transform .25s}
+main a.nxt:hover .nxt-go{transform:translateX(6px)}
+@media(prefers-reduced-motion:reduce){main a.nxt img,main a.nxt .nxt-go{transition:none}}
+main a.nxt .nxtmark{position:absolute;right:28px;top:-36px;width:150px;height:150px;border-radius:34px;overflow:hidden;rotate:6deg;box-shadow:0 18px 30px #0008;transition:transform .25s}main a.nxt:hover .nxtmark{transform:translateY(-8px)}main a.nxt .nxtmark svg{display:block;width:100%;height:100%}
+</style>
+<main>
+<section class="dive">
+  <div class="ttl"><h1>Accessible Brain Training</h1><p class="role">Product Game Designer at Effectivate, 2023&ndash;2024</p></div>
+  <div class="board">
+    <div class="sea idle wait">
+      <button class="bub" type="button" aria-label="Bubble 1" style="--x:20%;--y:27%;--d:clamp(96px,11vw,168px);--t:-1s"></button>
+      <button class="bub" type="button" aria-label="Bubble 2" style="--x:54%;--y:19%;--d:clamp(88px,9vw,132px);--t:-3s"></button>
+      <button class="bub" type="button" aria-label="Bubble 3" style="--x:84%;--y:34%;--d:clamp(92px,10vw,150px);--t:-2s"></button>
+      <button class="bub" type="button" aria-label="Bubble 4" style="--x:17%;--y:74%;--d:clamp(88px,9vw,136px);--t:-4s"></button>
+      <button class="bub" type="button" aria-label="Bubble 5" style="--x:50%;--y:64%;--d:clamp(112px,14vw,212px);--t:-2.5s"></button>
+      <button class="bub" type="button" aria-label="Bubble 6" style="--x:84%;--y:80%;--d:clamp(88px,9vw,128px);--t:-.5s"></button>
+    </div>
+    <div class="e-bar"><button class="go" type="button">Play</button><p class="say" role="status">Watch the bubbles light up, then tap them in the same order.</p><div class="trace" role="img" aria-label="No rounds yet"></div></div>
+    <p class="fine">A sketch made for this page, not one of the company&rsquo;s games. It gets longer when you succeed and shorter when you miss.</p>
+  </div>
+  <div class="intro"><p>Translating research, cognitive goals, accessibility needs, and audience behavior into an adaptive B2C game experience, designed so an older audience could engage confidently with cognitive-training gameplay.</p></div>
+</section>
+<section class="games"><h2>The games</h2>
+  <div class="pick"><img class="stage" src="images/work/eff-game-bubbles.webp" alt="Pop the Bubble" width="720" height="456">
+  <div><div aria-live="polite"><p class="gname">Pop the Bubble</p><p class="gskill">Working memory, spatial relations</p></div><div class="th"><button type="button" aria-pressed="true" data-n="Pop the Bubble" data-s="Working memory, spatial relations" data-k="bubbles"><img src="images/work/eff-game-bubbles.webp" alt="Pop the Bubble" width="720" height="456"></button><button type="button" aria-pressed="false" data-n="Swim with the Current" data-s="Attention, response inhibition, cognitive flexibility" data-k="turtle"><img src="images/work/eff-game-turtle.webp" alt="Swim with the Current" width="720" height="456"></button><button type="button" aria-pressed="false" data-n="Under the Radar" data-s="Working memory, spatial attention" data-k="radar"><img src="images/work/eff-game-radar.webp" alt="Under the Radar" width="720" height="456"></button><button type="button" aria-pressed="false" data-n="The Missing Piece" data-s="Binding, working memory" data-k="cards"><img src="images/work/eff-game-cards.webp" alt="The Missing Piece" width="720" height="456"></button><button type="button" aria-pressed="false" data-n="Rolling" data-s="Spatial attention, executive attention" data-k="balls"><img src="images/work/eff-game-balls.webp" alt="Rolling" width="720" height="456"></button><button type="button" aria-pressed="false" data-n="Breaking Ranks" data-s="Semantic memory, categorization" data-k="categories"><img src="images/work/eff-game-categories.webp" alt="Breaking Ranks" width="720" height="456"></button></div></div></div>
+</section>
+<section class="why"><div><h2>Challenge</h2><p class="lg">The experience was built for older adults, where clarity, confidence, and motivation matter as much as challenge.</p><p>Design decisions balanced cognitive needs, accessibility, comprehension, and engagement, while staying feasible to build.</p></div><img src="images/work/eff-hands.jpg" alt="" width="1012" height="748"></section>
+<section class="how"><div><h2>Approach</h2><ul><li>Translated research and product goals into accessible game systems, UX flows, layouts, and interactive experiences.</li><li>Designed adaptive gameplay that calibrated challenge to the player while preserving clarity and motivation.</li><li>Worked closely with Development to turn design concepts into feasible, production-ready features.</li></ul></div>
+<div class="duo" aria-hidden="true"><div class="fx"><div class="phone"><div class="body"><div class="scr">
+  <div class="sb "><span>14:14</span><em>5G <i></i></em></div>
+  <div class="top">
+    <div class="cluster"><span class="coin"><svg viewBox="0 0 36 36"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#e9a10c"/></linearGradient></defs><path d="M18 2.5 31.4 10.2v15.6L18 33.5 4.6 25.8V10.2z" fill="url(#cg)" stroke="#d08a00" stroke-width="1.4" stroke-linejoin="round"/><path d="M18 6.4 28 12.2v11.6L18 29.6 8 23.8V12.2z" fill="#fff6d6" opacity=".55"/></svg><img src="images/work/eff-v.svg" alt=""></span><svg class="av" viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="#fff" stroke="#d9dde6"/><circle cx="18" cy="13.5" r="5.2" fill="#1e2a44"/><path d="M7.5 29c.8-5.6 5.2-8 10.5-8s9.7 2.4 10.5 8a16 16 0 0 1-21 0z" fill="#1e2a44"/></svg></div>
+    <img class="logo" src="images/work/eff-logo.svg" alt="Effectivate">
+    <svg class="bell" viewBox="0 0 16 16"><path d="M8 1.3a4.4 4.4 0 0 0-4.4 4.4v2.9L2 11v1h12v-1l-1.6-2.4V5.7A4.4 4.4 0 0 0 8 1.3zM6.3 13.2a1.7 1.7 0 0 0 3.4 0z"/></svg>
+  </div>
+  <div class="main">
+    <div class="card hello"><h3>נשמח להכיר לעומק :)</h3><p>בואו להשתתף בסקר שלנו! ... <b>המשך קריאה</b></p>
+      <div class="car"><s class="o"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></s><i class="on"></i><i></i><i></i><s><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></s></div></div>
+    <div class="card goal"><div><h3>היעד השבועי</h3><p>3 אימונים ליעד של 3 אימונים בשבוע</p></div><div class="sq"><i></i><i></i><i></i></div></div>
+    <div class="card week"><h3>האימונים שלי השבוע</h3>
+      <div class="rowp"><svg class="piece" style="right:2cqw" viewBox="0 0 36 36"><path d="M8 12h6c-1.6-4 .8-7.5 4-7.5s5.6 3.5 4 7.5h6v7c4-1.6 7.5.8 7.5 4s-3.5 5.6-7.5 4v6H22c1.6-4-.8-7.5-4-7.5S12.4 28 14 32H8v-8c-4 1.6-7.5-.8-7.5-4S4 14.4 8 16z" transform="translate(1 -1) scale(.92)" fill="#f7a12a" stroke="#d97b0b" stroke-width="1.2" stroke-linejoin="round"/></svg><svg class="piece" style="right:50cqw" viewBox="0 0 36 36"><path d="M8 12h6c-1.6-4 .8-7.5 4-7.5s5.6 3.5 4 7.5h6v7c4-1.6 7.5.8 7.5 4s-3.5 5.6-7.5 4v6H22c1.6-4-.8-7.5-4-7.5S12.4 28 14 32H8v-8c-4 1.6-7.5-.8-7.5-4S4 14.4 8 16z" transform="translate(1 -1) scale(.92)" fill="#f7a12a" stroke="#d97b0b" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <div class="steps"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b></div></div>
+    </div>
+    <div class="title2">מבדק הערכה תקופתי</div>
+  </div>
+  <div class="nav">
+    <span class="on"><svg viewBox="0 0 16 16"><path d="M8 1.5 1.5 8H3.5v6h3.2V10h2.6v4h3.2V8h2z"/></svg>ראשי</span>
+    <span><svg viewBox="0 0 16 16"><path d="M6.2 1.5h3.6v2.7h2.5v3.2h-2.4v1.1h2.4v6H3.7v-6h2.5V7.4H3.7V4.2h2.5z"/></svg>תרגילים</span>
+    <span><svg viewBox="0 0 16 16"><path d="M2 2.5h12v3.2H2zM2 7h5v6H2zm6.6 0H14v1.6H8.6zm0 2.2H14v1.6H8.6zm0 2.2H14V13H8.6z"/></svg>התכנים שלי</span>
+    <span><svg viewBox="0 0 16 16"><path d="M8 1a4.6 4.6 0 0 0-2.6 8.4V11h5.2V9.4A4.6 4.6 0 0 0 8 1zM6 12.3h4v1.2H6zM6.6 14.2h2.8v.9H6.6z"/></svg>העשרה</span>
+    <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="M6 6.2a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.4M8 11.3v.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>שאלות ?</span>
+  </div>
+  <div class="saf"><div class="url"><b>Aa</b><span>🔒︎ app.effectivate.org</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#222" stroke-width="1.5"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2v3h-3"/></svg></div>
+    <div class="tb"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg><svg viewBox="0 0 16 16" style="opacity:.35"><path d="M6 3l5 5-5 5"/></svg><svg viewBox="0 0 16 16"><path d="M8 10V2M5 4.5 8 1.5l3 3M4 7H3v7h10V7h-1"/></svg><svg viewBox="0 0 16 16"><path d="M8 4c-1.5-1.3-3.5-1.5-6-1v9c2.5-.5 4.5-.3 6 1 1.5-1.3 3.5-1.5 6-1V3c-2.5-.5-4.5-.3-6 1zM8 4v9"/></svg><svg viewBox="0 0 16 16"><rect x="5" y="2" width="9" height="9" rx="1.5"/><path d="M3 5v8h8"/></svg></div></div>
+  <div class="hb"></div>
+</div></div></div></div><div class="fx"><div class="phone"><div class="body"><div class="scr">
+  <div class="sb l"><span>14:14</span><em>5G <i></i></em></div>
+  <div class="bar"><u><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></u>חזרה לדף הבית</div>
+  <div class="main">
+    <div class="h2row"><h2>תוצאות אימון 16</h2></div>
+    <div class="h2row" style="justify-content:flex-start"><span class="sel"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>6 אימונים</span></div>
+    <div class="card res"><div class="tr"><span class="cbtn"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></span><span class="chip eq"><i><svg viewBox="0 0 16 16"><path d="M3.5 6h9M3.5 10h9"/></svg></i>יציב</span><span class="stat"><span class="tick"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span><b>87%</b><span>תשובות נכונות</span></span></span></div>
+      <div class="chart">
+        <div><em>87%</em><u style="height:19cqw"></u></div>
+        <div><em>93%</em><u style="height:23cqw"></u></div>
+        <div><em>66%</em><u style="height:19cqw"></u></div>
+        <div><em>52%</em><u style="height:14cqw"></u></div>
+        <div><em>90%</em><u style="height:21cqw"></u></div>
+        <div class="cur"><em>87%</em><u style="height:25cqw"></u></div>
+      </div>
+      <p class="cap">כל עמודה מייצגת ממוצע של 1 אימונים</p>
+      <div class="dur"><span class="pie"></span>7 דקות</div>
+    </div>
+    <div class="card skills"><h3>היכולות שלי</h3>
+      <div class="sk"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="15" r="3"/><path d="M11 9h5v3M8 12v4h5"/></svg></span><span class="nm">קשב ניהולי</span><span class="chip eq"><i><svg viewBox="0 0 16 16"><path d="M3.5 6h9M3.5 10h9"/></svg></i>יציב</span><span class="cv"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></span></div>
+      <div class="sk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8"/></svg></span><span class="nm">זיכרון עבודה</span><span class="chip dn"><i><svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 6v5.5H6"/></svg></i>ירידה</span><span class="cv"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></span></div>
+      <div class="sk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.5-1 3 15-3.5 1z"/></svg></span><span class="nm">זיכרון סמנטי<small>לא נכלל באימון</small></span><span class="sp"></span><span class="cv"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></span></div>
+      <div class="sk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="nm">קישוריות</span><span class="chip dn"><i><svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 6v5.5H6"/></svg></i>ירידה</span><span class="cv"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></span></div>
+      <div class="sk"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/></svg></span><span class="nm">עיבוד מידע</span><span class="chip up"><i><svg viewBox="0 0 16 16"><path d="M2.5 11.5 4 6l3 3 3-3 1.5 5.5z" fill="#fff"/></svg></i>שיא</span><span class="cv"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></span></div>
+    </div>
+  </div>
+  <div class="nav">
+    <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/><path d="M6 6.2a2 2 0 1 1 3 1.7c-.7.4-1 .8-1 1.4M8 11.3v.6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>תמיכה</span>
+    <span><svg viewBox="0 0 16 16"><path d="M2 2.5h12v3.2H2zM2 7h5v6H2zm6.6 0H14v1.6H8.6zm0 2.2H14v1.6H8.6zm0 2.2H14V13H8.6z"/></svg>התכנים שלי</span>
+    <span><svg viewBox="0 0 16 16"><path d="M6.2 1.5h3.6v2.7h2.5v3.2h-2.4v1.1h2.4v6H3.7v-6h2.5V7.4H3.7V4.2h2.5z"/></svg>תרגילים</span>
+    <span><svg viewBox="0 0 16 16"><path d="M8 1.5 1.5 8H3.5v6h3.2V10h2.6v4h3.2V8h2z"/></svg>ראשי</span>
+  </div>
+  <div class="hb" style="background:#fff"></div>
+</div></div></div></div></div></section>
+  <a class="nxt" href="project.html?p=lab-notes" data-next style="--nc:#4cc3d4;--nb:#10222a"><span class="nxtmark" data-mark aria-hidden="true"></span><span class="nxt-txt"><small>Next project</small><b>Lab Notes</b><span class="nxt-line">Five minutes a day to keep up with product work.</span></span></a>
+  <div class="cred">&copy; 2026 Leon Maimon</div>
+</main>
+</template>
+<script>(function(){const c=document.getElementById("case-accessible-brain-training").content;const m=c.querySelector("[data-mark]");if(m&&window.LN_MARK)m.innerHTML=LN_MARK})();</script>
+
 <template id="case-jerusalem-compass">
 <style>
 :root{--ground:#0f0f0f;--raise:#191c22;--ink:#f4f5f8;--soft:#b9bfcc;--line:#2c3038;--accent:#fc9d6d;--pad:48px;--g:128px;
@@ -1802,6 +2080,35 @@ if(p.lock)window.lmToast(p.t+' is protected','Available on request.');
 function frames(v,draw){let id=0;const loop=()=>{draw();id=v.paused?0:requestAnimationFrame(loop)};
  v.addEventListener('play',()=>{if(!id)loop()});['pause','seeked','loadeddata'].forEach(e=>v.addEventListener(e,draw));draw()}
 
+function diveStory(){
+ var sea=document.querySelector('.sea'),B=[].slice.call(sea.children),go=document.querySelector('.go'),say=document.querySelector('.say'),tr=document.querySelector('.trace');
+ var n=2,seq=[],at=0,open=false,log=[],run=0,wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+ function flash(b,c,ms){b.classList.add(c);return wait(ms).then(function(){b.classList.remove(c)})}
+ function seen(){var r=sea.getBoundingClientRect();return !document.hidden&&r.bottom>80&&r.top<innerHeight-80}
+ function rest(){run++;open=false;sea.classList.add('idle','wait');go.hidden=false;go.textContent='Play on';say.textContent='Paused at '+n+' bubbles.'}
+ async function round(){
+  var me=++run;open=false;sea.classList.remove('idle');sea.classList.add('wait');
+  seq=[];while(seq.length<n){var k=Math.floor(Math.random()*6);if(seq.indexOf(k)<0)seq.push(k)}
+  say.textContent='Watch '+n+' bubbles';await wait(800);
+  for(var i=0;i<seq.length;i++){if(me!==run)return;await flash(B[seq[i]],'lit',620);await wait(200)}
+  if(me!==run)return;at=0;open=true;sea.classList.remove('wait');say.textContent='Your turn';
+ }
+ async function done(ok){
+  open=false;sea.classList.add('wait');log.push([n,ok]);if(log.length>7)log.shift();
+  tr.innerHTML=log.map(function(x){return '<i class="'+(x[1]?'':'miss')+'" style="--n:'+x[0]+'"></i>'}).join('');
+  tr.setAttribute('aria-label','Rounds so far: '+log.map(function(x){return x[0]+(x[1]?' correct':' missed')}).join(', '));
+  var was=n;n=Math.max(2,Math.min(6,n+(ok?1:-1)));
+  say.textContent=ok?(n>was?'Yes. One more bubble.':'All six. Again.'):(n<was?'Close. One fewer bubble.':'Close. Same length again.');
+  await wait(1700);if(seen())round();else rest();
+ }
+ B.forEach(function(b,i){b.onclick=function(){
+  if(!open)return;
+  if(i===seq[at]){flash(b,'lit',260);if(++at===seq.length)done(true)}else{flash(b,'no',500);flash(B[seq[at]],'lit',900);done(false)}}});
+ go.onclick=function(){go.hidden=true;B[0].focus({preventScroll:true});round()};
+ var st=document.querySelector('.stage'),T=[].slice.call(document.querySelectorAll('.th button'));
+ T.forEach(function(b){b.onclick=function(){T.forEach(function(x){x.setAttribute('aria-pressed',x===b)});st.src='images/work/eff-game-'+b.dataset.k+'.webp';st.alt=b.dataset.n;document.querySelector('.gname').textContent=b.dataset.n;document.querySelector('.gskill').textContent=b.dataset.s}});
+}
+
 function roadStory(){
 (function(){
   var chart=document.querySelector('.chart'),beats=document.querySelector('.beats'),btns=[].slice.call(document.querySelectorAll('.tog button'));
@@ -1956,6 +2263,7 @@ function showCase(c,aud){
  document.querySelector('header').classList.add('site');
  const h=main.querySelector('h1');document.title=(h.dataset.title||h.textContent)+' \u00b7 Leon Maimon';
  const work=document.querySelector('nav.top a[href="home.html#work"]');if(work)work.setAttribute('aria-current','true');
+ if(main.querySelector('.dive')){main.querySelector('[data-next]').href+='&for='+aud;diveStory();return}
  if(main.querySelector('.pace')){main.querySelector('[data-next]').href+='&for='+aud;roadStory();return}
  if(main.querySelector('.road-area')){main.querySelector('[data-next]').href+='&for='+aud;magicStory();return}
  if(main.querySelector('.round')){main.querySelector('[data-next]').href+='&for='+aud;townsStory();return}

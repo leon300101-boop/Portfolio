@@ -17,8 +17,9 @@
    ['towns','Towns','BRAVONDER · Product & design','#2e2440',plate(268,28)+pic(W+'towns-fox-head.webp','left:8%;bottom:0;width:84%;height:96%;object-fit:cover;object-position:50% 0'),1],
    ['nimnum','NimNum','Product Manager, UX/UI','#0d2f49',full('nimnum-store-icon.webp')+cut(),1],
    ['jerusalem-compass','Jerusalem Compass','Product Manager, UX/UI','#06495f',pic(W+'shelf-compass.webp','inset:0;width:100%;height:100%;filter:none')+cut(),1],
+   ['accessible-brain-training','Accessible Brain Training','Effectivate · Product Game Designer','#0b4450',plate(188,55)+pic(W+'eff-v.svg','left:17%;top:17%;width:66%;height:66%'),1],
+   ['lab-notes','Lab Notes','Solo · App, live in pilot','#8d8d94',(window.LN_MARK||plate(190,16))+cut(),1],
    ['push-or-collect','Push or Collect','Solo · Game, end to end','#3b2a1c',plate(32,30)+draw('<path d="M29 14h22l15 15v22L51 66H29L14 51V29z" fill="#d9a441"/><path d="M29 14h22L40 40 14 51V29z" fill="#f2c566"/><path d="M66 51L51 66H29l11-26z" fill="#b07f27"/><path d="M44 19L27 45h11l-4 17 19-28H41z" fill="#fff6dc"/>'),0],
-   ['lab-notes','Lab Notes','Solo · App, live in pilot','#23343a',plate(190,16)+draw('<path d="M32 16h16v4h-3v14l16 24-5 7H24l-5-7 16-24V20h-3z" fill="#dfe8e8"/><path d="M29 46h22l8 12-4 4H25l-4-4z" fill="#3fa796"/><path d="M29 46h11L32 62h-7l-4-4z" fill="#57c2ae"/><path d="M35 20h5v14L24 58l11-24z" fill="#fff"/>'),0],
    ['jenny-maimon','Jenny Maimon','Client website · Solo, end to end','#1f3830',plate(160,22)+draw('<path d="M31 16h18l13 13v18L49 60H31L18 47V29z" fill="#e9efe8"/><path d="M31 16h18L34 38 18 47V29z" fill="#fff"/><path d="M28 35q12 14 24 0M31 40l-4 5M40 43v7M49 40l4 5" fill="none" stroke="#2b6657" stroke-width="3.6" stroke-linecap="round"/>'),0]
   ];
   var layers='';for(var z=11;z>0;z--)layers+='<i style="transform:translateZ(-'+z*1.4+'px)'+(z>8?';filter:brightness(.7)':'')+'"></i>';

@@ -41,7 +41,7 @@ window.LM_PROJECTS=[
  {t:'Towns',tag:'BRAVONDER \u00b7 Product & design',w:{recruiter:4,everyone:2}},
  {t:'NimNum',tag:'Product Manager, UX/UI',w:{recruiter:5,everyone:5}},
  {t:'Jerusalem Compass',tag:'Product Manager, UX/UI',w:{recruiter:5.5,everyone:5.5}},
- {t:'Accessible Brain Training',tag:'Effectivate \u00b7 Product Game Designer',lock:1,w:{recruiter:6,everyone:6}},
+ {t:'Accessible Brain Training',tag:'Effectivate \u00b7 Product Game Designer',w:{recruiter:6,everyone:6}},
  {t:'Push or Collect',tag:'Solo \u00b7 Game, end to end',w:{recruiter:10,everyone:10}},
  {t:'Lab Notes',tag:'Solo \u00b7 App, live in pilot',w:{recruiter:12,everyone:12}},
  {t:'Jenny Maimon',tag:'Client website \u00b7 Solo, end to end',w:{recruiter:13,everyone:13}}];
