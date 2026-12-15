@@ -12,7 +12,7 @@
 .sl .bg{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .sl.on .bg{animation:drift 3.4s linear both}
 @keyframes drift{from{transform:scale(1.12)}to{transform:scale(1)}}
-.sl .fg.pig{right:4%;bottom:-14%;height:96%}
+.sl .fg.pig{right:4%;bottom:-6%;height:90%}
 .sl .fg.cast{left:50%;translate:-50% 0;bottom:0;height:92%;max-width:none}
 .sl .fg.icon{left:50%;top:50%;width:26%;translate:-50% -50%;border-radius:22%;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
 .sl.on .fg{animation:pop .7s .2s cubic-bezier(.23,1,.32,1) backwards}

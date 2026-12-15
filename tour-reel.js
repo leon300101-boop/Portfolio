@@ -3,10 +3,10 @@
   var a=document.querySelector('.reel');if(!a)return;
   var W='images/work/',P=[
     ['Wildland Adventure','wild-splash.webp'],
-    ['Magicaland Adventure','wild-bg.webp','magic-piggy-hf.webp','pig'],
+    ['Magicaland Adventure','magic-splash-dim.webp','magic-piggy-hf.webp','pig'],
     ['Towns','towns-night.webp','towns-cast.webp','cast'],
     ['NimNum',{c:'nim',mark:'nim-app-icon.webp',one:['nim-hero-v2-poster.webp','#102951','#eef2f5'],two:['nim-diary-v2.webp','#102951','#eef2f5']}],
-    ['Jerusalem Compass',{c:'comp',mark:'comp-logo-L1.svg',one:['comp-turn-v2-poster.webp','#111a33','#111a33'],two:['comp-scr-times-v2.webp','#1b2650','#d3d6de']}]];
+    ['Jerusalem Compass',{c:'comp',mark:'comp-app-icon.webp',one:['comp-turn-v2-poster.webp','#111a33','#111a33'],two:['comp-scr-times-v2.webp','#1b2650','#d3d6de']}]];
   var IC='<em><svg viewBox="0 0 16 12"><path d="M8 11.5 0 3.2a11.6 11.6 0 0 1 16 0z"/></svg><svg viewBox="0 0 12 12"><path d="M12 0v12H0z"/></svg><b></b></em>';
   function phone(k,d){return '<span class="ph droid '+k+'"><span class="body"><span class="scr"><span class="bar" style="background:'+d[1]+'">9:41'+IC+'<i class="cam"></i></span><img src="'+W+d[0]+'" alt=""><span class="nav" style="background:'+d[2]+'"><i></i></span></span></span></span>'}
   function slide(p){var d=p[1];
